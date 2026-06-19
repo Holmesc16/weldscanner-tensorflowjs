@@ -1,0 +1,64 @@
+---
+description: WLD ticket prefix for commits, branches, and PRs across WeldScanner repos
+alwaysApply: true
+---
+
+# WLD Git Conventions
+
+Use this format for **all** WeldScanner repos (`weldscanner`, `weldscanner-lambda`, `weldscanner-marketing`, `weldscanner-tensorflowjs`).
+
+## Commits
+
+Prefix every commit message with the Jira ticket:
+
+```
+[WLD-XX]: Short imperative description of change
+```
+
+Examples:
+
+```
+[WLD-62]: Distinguish network errors from invalid credentials on login
+[WLD-9]: Add pending_account_deletions table for magic-link delete
+[WLD-24]: Add offline sync queue and PendingSyncBanner
+```
+
+- One primary ticket per commit when possible.
+- Multiple tickets: `[WLD-8, WLD-9]: Stripe grace delete + magic-link confirmation`
+- Body text (optional) goes after a blank line; keep the subject line under ~72 chars.
+- Merge commits and squash merges: same `[WLD-XX]:` prefix on the final subject.
+
+## Branches
+
+```
+<type>/WLD-XX/short-kebab-description
+```
+
+**Types:** `feat` | `chore` | `task` | `bug` | `improvement`
+
+Examples:
+
+```
+feat/WLD-24/offline-sync-queue
+bug/WLD-62/login-network-error-copy
+chore/WLD-21/prune-deprecated-report-handlers
+improvement/WLD-18/translate-reasoning-endpoint
+```
+
+- Use kebab-case after the ticket segment.
+- Branch name should match the work in the linked Jira ticket.
+
+## Pull requests
+
+PR **title** uses the same prefix as commits:
+
+```
+[WLD-XX]: Description of change
+```
+
+PR **body** should include Summary, Test plan, and deploy/migration notes when relevant.
+
+## When creating commits or PRs
+
+- Look up or confirm the WLD ticket before naming; do not use generic `feat/foo` without a ticket.
+- If work spans repos, use the **same WLD ticket** on each repo’s branch/PR (e.g. WLD-9 on mobile migration + lambda handler + marketing UI).
